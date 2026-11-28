@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nugegoda AL – A/L Commerce Help in Sinhala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;600&display=swap">
+<style>
+:root{--navy:#0b2a5b;--blue:#1d5fd8;--sky:#e8f0ff;--line:#d5e2fb;--ink:#13233f;--mute:#5b6b86;--white:#fff;--ok:#0f9d6b;--bad:#c2372f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Noto Sans Sinhala",system-ui,sans-serif;color:var(--ink);background:#f6f9ff;line-height:1.6}
+.si,.answer,textarea{font-family:"Noto Sans Sinhala","Plus Jakarta Sans",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7fa8ff;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:1.15rem;text-decoration:none}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font-size:.95rem}
+nav{display:flex;gap:6px;align-items:center}
+nav a,nav button{color:var(--navy);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px;border:0;background:none}
+nav a:hover,nav button:hover{background:var(--sky)}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;color:var(--navy);font-weight:600}
+.hero{background:linear-gradient(160deg,var(--navy),#1448a8 70%);color:#fff;padding:56px 0 110px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;font-weight:800;max-width:15em}
+.hero p{margin-top:14px;max-width:34em;color:#cfdcf7;font-size:1.05rem}
+.hero .cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:700;background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#174fb8}
+.btn.light{background:#fff;color:var(--navy)}.btn.light:hover{background:var(--sky)}
+.btn.ghost{background:var(--sky);color:var(--blue)}.btn.ghost:hover{background:var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+section{padding:56px 0}
+h2{font-size:1.7rem;color:var(--navy);font-weight:800}
+.sub{color:var(--mute);margin:6px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-70px;position:relative}
+.card{background:#fff;border:2px solid transparent;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(11,42,91,.12);text-align:left;transition:.2s}
+.card:hover{transform:translateY(-3px)}
+.card.on{border-color:var(--blue)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:1.5rem;margin-bottom:12px}
+.card h3{color:var(--navy);font-size:1.15rem}
+.card .s{font-size:.9rem;color:var(--blue);font-weight:600}
+.card p{color:var(--mute);font-size:.9rem;margin-top:6px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(11,42,91,.07)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:1rem;resize:vertical;color:var(--ink)}
+textarea:focus{border-color:var(--blue);outline:none}
+.tools{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.tools .grow{flex:1}
+.icon{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:1.2rem;display:grid;place-items:center}
+.icon:hover{background:var(--sky)}
+.icon.rec{background:var(--bad);border-color:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(194,55,47,.18)}}
+.prev{display:none;align-items:center;gap:10px;margin-top:12px;background:var(--sky);padding:8px;border-radius:12px}
+.prev img{height:64px;border-radius:8px}
+.prev button{margin-left:auto;border:0;background:none;color:var(--bad);font-weight:700}
+.status{font-size:.85rem;color:var(--mute);margin-top:10px;min-height:1.2em}
+.answer{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;display:none}
+.answer .tag{display:inline-block;background:var(--sky);color:var(--blue);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px;font-family:"Plus Jakarta Sans",sans-serif}
+.answer .body{font-size:1.02rem;line-height:1.95}
+.answer h4{color:var(--navy);margin:14px 0 4px;font-size:1.05rem}
+.answer ul,.answer ol{padding-left:22px}
+.answer .err{color:var(--bad)}
+.dots span{display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:50%;margin-right:5px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-6px);opacity:.4}}
+.units{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.unit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.unit h4{color:var(--navy);font-size:.98rem;margin-bottom:8px}
+.unit .chip{font-size:.8rem;padding:4px 10px;margin:0 4px 6px 0}
+.hist{list-style:none;padding:0}
+.hist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.hist button{flex:1;text-align:left;border:0;background:none;color:var(--ink)}
+.hist small{color:var(--mute)}
+footer{background:var(--navy);color:#b9c9ea;padding:28px 0;font-size:.9rem;text-align:center}
+dialog{border:0;border-radius:16px;padding:24px;max-width:460px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(11,42,91,.5)}
+dialog h3{color:var(--navy)}
+dialog input{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;margin:12px 0;font:inherit}
+dialog p{font-size:.88rem;color:var(--mute)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+@media(max-width:760px){
+.cards{grid-template-columns:1fr;margin-top:-60px}
+.units{grid-template-columns:1fr}
+.menu{display:block}
+nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 20px;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+.hero{padding:40px 0 100px}
+section{padding:40px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top"><b>NA</b>Nugegoda AL</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">Menu</button>
+  <nav id="nav">
+   <a href="#subjects">Subjects</a><a href="#ask">Ask AI</a><a href="#syllabus">Syllabus</a><a href="#history">History</a>
+   <button id="setBtn">Settings</button>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="hero"><div class="wrap">
+  <h1>Learn A/L Commerce in simple Sinhala</h1>
+  <p>Ask any Economics, Accounting or Business Studies question in Sinhala — type it, upload a photo, or speak it. Get clear, step-by-step answers in Sinhala.</p>
+  <div class="cta"><a class="btn light" href="#ask">Ask a question</a><a class="btn" style="background:#2f73f0" href="#syllabus">Browse syllabus</a></div>
+ </div></div>
+
+ <div class="wrap" id="subjects">
+  <div class="cards" id="cards"></div>
+ </div>
+
+ <section id="ask"><div class="wrap">
+  <h2>Ask Nugegoda AL</h2>
+  <p class="sub">Write in Sinhala (or English). Answers come back in Sinhala.</p>
+  <div class="box">
+   <div class="chips" id="subChips" role="group" aria-label="Subject"></div>
+   <textarea id="q" placeholder="ඔබේ ප්‍රශ්නය මෙහි ටයිප් කරන්න… (උදා: ඉල්ලුම් ප්‍රත්‍යාස්ථතාව යනු කුමක්ද?)"></textarea>
+   <div class="prev" id="prev"><img id="prevImg" alt="Uploaded question"><span id="prevName"></span><button id="rmImg">Remove</button></div>
+   <div class="tools">
+    <input type="file" id="file" accept="image/*" hidden>
+    <button class="icon" id="imgBtn" title="Upload image" aria-label="Upload image">📷</button>
+    <button class="icon" id="micBtn" title="Speak your question" aria-label="Use microphone">🎤</button>
+    <button class="btn ghost" id="clearBtn">Clear</button>
+    <span class="grow"></span>
+    <button class="btn" id="askBtn">Get answer</button>
+   </div>
+   <div class="status" id="status" aria-live="polite"></div>
+   <div class="answer" id="answer"></div>
+  </div>
+ </div></section>
+
+ <section id="syllabus" style="background:#fff"><div class="wrap">
+  <h2>Syllabus topics</h2>
+  <p class="sub">Select a topic to ask about it. The AI follows the Sri Lankan Sinhala medium A/L syllabus.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="units" id="units"></div>
+ </div></section>
+
+ <section id="history"><div class="wrap">
+  <h2>Your recent questions</h2>
+  <p class="sub">Saved only in this browser.</p>
+  <div class="box"><ul class="hist" id="hist"></ul><button class="btn ghost" id="clrHist">Clear history</button></div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">Nugegoda AL · Made for Sri Lankan A/L Commerce students · AI answers can contain mistakes — always check with your teacher and textbook.</div></footer>
+
+<dialog id="dlg">
+ <h3>Settings</h3>
+ <p>To use the AI on your own website, enter an Anthropic API key. It is saved only in this browser and sent only to api.anthropic.com. For public sites, use a small server proxy instead of exposing a key.</p>
+ <input type="password" id="key" placeholder="sk-ant-..." autocomplete="off">
+ <div class="row"><button class="btn ghost" id="dlgClose">Close</button><button class="btn" id="dlgSave">Save</button></div>
+</dialog>
+
+<script>
+const SUBJECTS={
+ eco:{name:"Economics",si:"ආර්ථික විද්‍යාව",icon:"📈",desc:"Demand, supply, markets, national income, money and the Sri Lankan economy.",
+  units:{"Basic Concepts":["Scarcity & choice","Opportunity cost","PPC","Economic systems"],
+  "Consumer & Demand":["Law of demand","Elasticity of demand","Utility theory","Consumer surplus"],
+  "Production & Supply":["Factors of production","Law of supply","Elasticity of supply","Returns to scale"],
+  "Costs & Revenue":["Short-run costs","Long-run costs","Revenue curves","Profit maximisation"],
+  "Market Structures":["Perfect competition","Monopoly","Monopolistic competition","Oligopoly"],
+  "National Income":["GDP & GNP calculation","Circular flow","Multiplier","Consumption & saving"],
+  "Money & Banking":["Functions of money","Central Bank of Sri Lanka","Monetary policy","Inflation"],
+  "Government & Trade":["Fiscal policy","Taxation","Balance of payments","Exchange rates"],
+  "Development":["Economic growth","Poverty & inequality","Sri Lankan economy","Unemployment"]}},
+ acc:{name:"Accounting",si:"ගිණුම්කරණය",icon:"🧮",desc:"Double entry, final accounts, partnerships, companies, costing and ratios.",
+  units:{"Basics":["Accounting equation","Double entry","Journal & ledger","Trial balance"],
+  "Adjustments":["Accruals & prepayments","Depreciation","Bad debts","Provisions"],
+  "Final Accounts":["Sole trader accounts","Income statement","Statement of financial position","Errors & suspense"],
+  "Controls":["Bank reconciliation","Control accounts","Petty cash","Incomplete records"],
+  "Partnerships":["Appropriation account","Capital & current accounts","Admission of partner","Retirement"],
+  "Companies":["Share issue","Company final accounts","Debentures","Statement of changes in equity"],
+  "Analysis":["Ratio analysis","Cash flow statement","Interpretation of statements"],
+  "Cost Accounting":["Cost classification","Marginal costing","Break-even analysis","Manufacturing account","Standard costing"]}},
+ bs:{name:"Business Studies",si:"ව්‍යාපාර අධ්‍යයනය",icon:"🏢",desc:"Business, management, marketing, HR, operations and finance.",
+  units:{"Business Basics":["Nature of business","Types of business ownership","Business objectives","Stakeholders"],
+  "Environment":["Internal & external environment","PESTEL","SWOT","Social responsibility"],
+  "Entrepreneurship":["Entrepreneur qualities","Business plan","Small & medium enterprises"],
+  "Management":["Planning","Organising","Directing","Controlling","Leadership & motivation"],
+  "Marketing":["Marketing mix (4Ps)","Market segmentation","Product life cycle","Pricing"],
+  "Human Resources":["Recruitment & selection","Training","Performance appraisal","Labour laws"],
+  "Operations":["Production methods","Quality management","Inventory control"],
+  "Finance":["Sources of finance","Working capital","Capital budgeting","Business ethics"]}}
+};
+const $=id=>document.getElementById(id);
+let pick="auto",imgData=null,rec=null,subTab="eco";
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* UI build */
+$("cards").innerHTML=Object.entries(SUBJECTS).map(([k,s])=>`<button class="card" data-k="${k}"><div class="ic">${s.icon}</div><h3>${s.name}</h3><div class="s si">${s.si}</div><p>${s.desc}</p></button>`).join("");
+$("subChips").innerHTML=[["auto","✨ Auto-detect"],...Object.entries(SUBJECTS).map(([k,s])=>[k,s.name])].map(([k,n])=>`<button class="chip" data-k="${k}">${n}</button>`).join("");
+$("tabs").innerHTML=Object.entries(SUBJECTS).map(([k,s])=>`<button class="chip" data-t="${k}">${s.name}</button>`).join("");
+function setPick(k){pick=k;document.querySelectorAll("#subChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",c.dataset.k===k))}
+function setTab(k){subTab=k;document.querySelectorAll("#tabs .chip").forEach(c=>c.classList.toggle("on",c.dataset.t===k));
+ $("units").innerHTML=Object.entries(SUBJECTS[k].units).map(([u,t])=>`<div class="unit"><h4>${u}</h4>${t.map(x=>`<button class="chip" data-topic="${x}">${x}</button>`).join("")}</div>`).join("")}
+setPick("auto");setTab("eco");
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{setPick(c.dataset.k);setTab(c.dataset.k);$("ask").scrollIntoView()});
+document.querySelectorAll("#subChips .chip").forEach(c=>c.onclick=()=>setPick(c.dataset.k));
+document.querySelectorAll("#tabs .chip").forEach(c=>c.onclick=()=>setTab(c.dataset.t));
+$("units").onclick=e=>{const t=e.target.dataset.topic;if(!t)return;setPick(subTab);$("q").value=`"${t}" ගැන සරලව පැහැදිලි කර, A/L විභාගයට අදාළ උදාහරණයක් දෙන්න.`;$("ask").scrollIntoView();$("q").focus()};
+$("menuBtn").onclick=()=>$("nav").classList.toggle("open");
+$("nav").onclick=e=>{if(e.target.tagName==="A")$("nav").classList.remove("open")};
+
+/* image upload (resized to keep requests small) */
+$("imgBtn").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const u=c.toDataURL("image/jpeg",.85);imgData=u.split(",")[1];$("prevImg").src=u;$("prevName").textContent=f.name;$("prev").style.display="flex"};im.src=r.result};r.readAsDataURL(f);e.target.value=""};
+$("rmImg").onclick=()=>{imgData=null;$("prev").style.display="none"};
+
+/* voice */
+$("micBtn").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("status").textContent="Voice input is not supported in this browser. Please use Chrome or Edge.";return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang="si-LK";rec.interimResults=true;rec.continuous=false;
+ const base=$("q").value?$("q").value+" ":"";
+ rec.onstart=()=>{$("micBtn").classList.add("rec");$("status").textContent="Listening… speak your question in Sinhala."};
+ rec.onresult=e=>{$("q").value=base+Array.from(e.results).map(r=>r[0].transcript).join("")};
+ rec.onerror=e=>{$("status").textContent=e.error==="not-allowed"?"Microphone access was blocked. Allow it in your browser settings.":"Voice error: "+e.error};
+ rec.onend=()=>{$("micBtn").classList.remove("rec");rec=null;if($("status").textContent.startsWith("Listening"))$("status").textContent="Done. Edit the text if needed, then press Get answer."};
+ rec.start()};
+$("clearBtn").onclick=()=>{$("q").value="";$("rmImg").click();$("answer").style.display="none";$("status").textContent=""};
+
+/* AI */
+const SYSTEM=`You are "Nugegoda AL", a friendly tutor for Sri Lankan Sinhala medium G.C.E. Advanced Level Commerce students (Economics, Accounting, Business Studies), following the official NIE/Department of Examinations syllabus and past-paper style.
+RULES:
+- Understand questions written in Sinhala, Singlish or English, including text inside images.
+- ALWAYS answer in simple, clear Sinhala (keep standard English terms in brackets, e.g. ඉල්ලුම (Demand)). Use Sri Lankan Rupees (රු.) and local examples.
+- First line of your reply must be exactly: SUBJECT: <Economics|Accounting|Business Studies|Other>
+- Then answer. For calculations and accounting entries: list given data, formula, then number each step, show the working and a final answer. For ledger/journal/final accounts, use simple text tables.
+- For essay/structured questions, give a points-based answer matching A/L marking schemes (definition, explanation, example, diagram description).
+- Use ## for headings, - for bullet points, 1. for steps, **bold** for key terms.
+- If unsure or the question is outside A/L Commerce, say so politely. Never invent facts or figures. End with one short exam tip.`;
+
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function md(t){
+ const out=[];let list=null;
+ const close=()=>{if(list){out.push(`</${list}>`);list=null}};
+ for(let raw of t.split("\n")){let l=esc(raw).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  let m;
+  if(m=l.match(/^#{1,4}\s+(.*)/)){close();out.push(`<h4>${m[1]}</h4>`)}
+  else if(m=l.match(/^\s*[-•*]\s+(.*)/)){if(list!=="ul"){close();out.push("<ul>");list="ul"}out.push(`<li>${m[1]}</li>`)}
+  else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out.push("<ol>");list="ol"}out.push(`<li>${m[1]}</li>`)}
+  else if(!l.trim()){close()}
+  else{close();out.push(/^\s*[|│]/.test(l)||/\s{3,}/.test(l)?`<pre style="font-family:inherit;white-space:pre-wrap;margin:4px 0">${l}</pre>`:`<p>${l}</p>`)}}
+ close();return out.join("")}
+
+async function ask(){
+ const q=$("q").value.trim();
+ if(!q&&!imgData){$("status").textContent="Type, speak or upload a question first.";return}
+ const a=$("answer"),btn=$("askBtn");
+ a.style.display="block";a.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+ btn.disabled=true;$("status").textContent="Thinking…";
+ const hint=pick==="auto"?"Detect the subject automatically.":`The student selected: ${SUBJECTS[pick].name}.`;
+ const content=[];
+ if(imgData)content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:imgData}});
+ content.push({type:"text",text:`${hint}\n\nStudent question:\n${q||"(See the attached image and answer the question in it.)"}`});
+ const headers={"Content-Type":"application/json","anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"};
+ const key=ls.get("nal_key");if(key)headers["x-api-key"]=key;
+ try{
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers,body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1500,system:SYSTEM,messages:[{role:"user",content}]})});
+  const d=await res.json();
+  if(!res.ok)throw new Error(d.error&&d.error.message||("Error "+res.status));
+  let text=d.content.map(c=>c.text||"").join("\n").trim();
+  let subj="Auto";const m=text.match(/^SUBJECT:\s*(.+)/i);
+  if(m){subj=m[1].trim();text=text.replace(/^SUBJECT:.*\n?/i,"").trim()}
+  const map={economics:"eco",accounting:"acc","business studies":"bs"};
+  const k=map[subj.toLowerCase()];if(k&&pick==="auto"){document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",c.dataset.k===k))}
+  a.innerHTML=`<span class="tag">${k?SUBJECTS[k].name+" · "+SUBJECTS[k].si:subj}</span><div class="body">${md(text)}</div>`;
+  $("status").textContent="";saveHist(q||"[Image question]",subj);
+ }catch(e){
+  const needKey=!key;
+  a.innerHTML=`<p class="err">Could not get an answer: ${esc(e.message)}</p>${needKey?'<p>Add your API key in <b>Settings</b> to enable the AI on this website.</p>':""}`;
+  $("status").textContent="";if(needKey)$("dlg").showModal();
+ }finally{btn.disabled=false;a.scrollIntoView({block:"nearest"})}
+}
+$("askBtn").onclick=ask;
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask()});
+
+/* history */
+function hist(){try{return JSON.parse(ls.get("nal_hist")||"[]")}catch(e){return[]}}
+function saveHist(q,s){const h=hist();h.unshift({q,s});ls.set("nal_hist",JSON.stringify(h.slice(0,10)));drawHist()}
+function drawHist(){const h=hist();$("hist").innerHTML=h.length?h.map((x,i)=>`<li><button data-i="${i}" class="si">${esc(x.q.slice(0,90))}</button><small>${esc(x.s)}</small></li>`).join(""):'<li><small>No questions yet. Ask your first one above.</small></li>'}
+$("hist").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;$("q").value=hist()[i].q;$("ask").scrollIntoView()};
+$("clrHist").onclick=()=>{ls.set("nal_hist","[]");drawHist()};
+drawHist();
+
+/* settings */
+$("setBtn").onclick=()=>{$("key").value=ls.get("nal_key")||"";$("dlg").showModal();$("nav").classList.remove("open")};
+$("dlgClose").onclick=()=>$("dlg").close();
+$("dlgSave").onclick=()=>{ls.set("nal_key",$("key").value.trim());$("dlg").close();$("status").textContent="Settings saved."};
+</script>
+</body>
+</html>
